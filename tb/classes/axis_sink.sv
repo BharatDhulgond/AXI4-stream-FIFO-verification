@@ -6,10 +6,10 @@
 
 class axis_sink;
 
-    virtual axis_if #(.DATA_W(DATA_W)) vif;
+    virtual axis_if vif;
     axis_cfg                  cfg;
 
-    function new(virtual axis_if #(.DATA_W(DATA_W)) vif, axis_cfg cfg);
+    function new(virtual axis_if vif, axis_cfg cfg);
         this.vif = vif;
         this.cfg = cfg;
     endfunction

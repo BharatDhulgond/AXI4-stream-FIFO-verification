@@ -8,8 +8,8 @@
 class axis_env;
 
     axis_cfg                  cfg;
-    virtual axis_if #(.DATA_W(DATA_W)) s_vif;   // DUT slave port  (TB drives data)
-    virtual axis_if #(.DATA_W(DATA_W)) m_vif;   // DUT master port (TB drives ready)
+    virtual axis_if s_vif;   // DUT slave port  (TB drives data)
+    virtual axis_if m_vif;   // DUT master port (TB drives ready)
 
     mailbox #(axis_packet) gen2drv, in2scb, out2scb;
 
@@ -19,8 +19,8 @@ class axis_env;
     axis_monitor    in_mon, out_mon;
     axis_scoreboard scb;
 
-    function new(axis_cfg cfg, virtual axis_if #(.DATA_W(DATA_W)) s_vif,
-                 virtual axis_if #(.DATA_W(DATA_W)) m_vif);
+    function new(axis_cfg cfg, virtual axis_if s_vif,
+                 virtual axis_if m_vif);
         this.cfg   = cfg;
         this.s_vif = s_vif;
         this.m_vif = m_vif;

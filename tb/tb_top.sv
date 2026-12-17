@@ -39,7 +39,18 @@ module tb_top;
     bind axis_fifo axis_fifo_sva #(
         .DATA_W (DATA_W),
         .DEPTH  (DEPTH)
-    ) u_sva (.*);
+    ) u_sva (
+        .aclk          (aclk),
+        .aresetn       (aresetn),
+        .s_axis_tvalid (s_axis_tvalid),
+        .s_axis_tready (s_axis_tready),
+        .s_axis_tdata  (s_axis_tdata),
+        .s_axis_tlast  (s_axis_tlast),
+        .m_axis_tvalid (m_axis_tvalid),
+        .m_axis_tready (m_axis_tready),
+        .m_axis_tdata  (m_axis_tdata),
+        .m_axis_tlast  (m_axis_tlast)
+    );
 
     // ----------------------------------------------------------------- test
     axis_test test;

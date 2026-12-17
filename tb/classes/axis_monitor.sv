@@ -10,12 +10,12 @@
 class axis_monitor;
 
     string                    name;
-    virtual axis_if #(.DATA_W(DATA_W)) vif;
+    virtual axis_if vif;
     mailbox #(axis_packet)    mon2scb;
     int unsigned              beats = 0;
     int unsigned              pkts  = 0;
 
-    function new(string name, virtual axis_if #(.DATA_W(DATA_W)) vif,
+    function new(string name, virtual axis_if vif,
                  mailbox #(axis_packet) mon2scb);
         this.name    = name;
         this.vif     = vif;
@@ -27,7 +27,7 @@ class axis_monitor;
         axis_packet      pkt;
         forever begin
             @(vif.mon_cb);
-            if (vif.mon_cb.aresetn !== 1'b1) begin
+            if (vif.aresetn !== 1'b1) begin
                 beat_q.delete();           // drop partial packet on reset
                 continue;
             end
@@ -37,7 +37,8 @@ class axis_monitor;
                 if (vif.mon_cb.tlast) begin
                     pkt      = new();
                     pkt.data = new[beat_q.size()];
-                    foreach (beat_q[i]) pkt.data[i] = beat_q[i];
+                    for (int i = 0; i < beat_q.size(); i++)
+                        pkt.data[i] = beat_q[i];
                     beat_q.delete();
                     pkts++;
                     mon2scb.put(pkt);

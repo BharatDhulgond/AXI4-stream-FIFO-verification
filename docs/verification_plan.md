@@ -40,8 +40,10 @@ Status legend: **Planned**, **In progress**, **Done**.
 | `s_valid_stable_a`, `s_data_stable_a` | Input-side protocol (checks the TB driver) | Written |
 | Full/empty vs TREADY/TVALID, internal count range | DUT internals | Planned |
 
-Covers written: input backpressure, output backpressure, 3-cycle stall,
-TLAST beat, 4 back-to-back beats.
+Scenario coverage (counters in `axis_fifo_sva.sv`, printed at the end of
+the run, since Vivado XSim ignores `cover property`): input backpressure,
+output backpressure, 3+ cycle stall then accept, TLAST beat, 4 back-to-back
+beats. A count of 0 is flagged as a cover hole.
 
 ## 4. Functional coverage (planned)
 

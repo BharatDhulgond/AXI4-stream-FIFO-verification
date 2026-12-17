@@ -14,8 +14,8 @@ class axis_test;
     axis_cfg cfg;
     axis_env env;
 
-    function new(virtual axis_if #(.DATA_W(DATA_W)) s_vif,
-                 virtual axis_if #(.DATA_W(DATA_W)) m_vif);
+    function new(virtual axis_if s_vif,
+                 virtual axis_if m_vif);
         cfg = new();
         env = new(cfg, s_vif, m_vif);
     endfunction

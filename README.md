@@ -124,6 +124,7 @@ run_xsim.bat
 | Layered class TB (generator, driver, sink, monitors, scoreboard, env, test) | First version |
 | Randomized TVALID gaps and TREADY backpressure | First version |
 | SVA: handshake stability, no-X, reset | First set written |
+| Scenario coverage counters (XSim does not simulate `cover property`) | First version |
 | Functional coverage (covergroups, crosses, illegal_bins) | Planned |
 | Directed tests (full/empty corners, reset mid-packet) | Planned |
 | TKEEP support | Planned |

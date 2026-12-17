@@ -8,12 +8,12 @@
 
 class axis_driver;
 
-    virtual axis_if #(.DATA_W(DATA_W)) vif;
+    virtual axis_if vif;
     axis_cfg                  cfg;
     mailbox #(axis_packet)    gen2drv;
     int unsigned              pkts_sent = 0;
 
-    function new(virtual axis_if #(.DATA_W(DATA_W)) vif, axis_cfg cfg,
+    function new(virtual axis_if vif, axis_cfg cfg,
                  mailbox #(axis_packet) gen2drv);
         this.vif     = vif;
         this.cfg     = cfg;
@@ -42,7 +42,8 @@ class axis_driver;
     endtask
 
     task drive_packet(axis_packet pkt);
-        foreach (pkt.data[i]) begin
+        int unsigned len = pkt.data.size();
+        for (int unsigned i = 0; i < len; i++) begin
             // random idle cycles before the beat (source-side throttling)
             while ($urandom_range(99) < cfg.valid_gap_pct) begin
                 @(negedge vif.aclk);
@@ -51,9 +52,11 @@ class axis_driver;
             @(negedge vif.aclk);
             vif.tvalid <= 1'b1;
             vif.tdata  <= pkt.data[i];
-            vif.tlast  <= (i == pkt.data.size() - 1);
+            vif.tlast  <= (i == len - 1);
             // hold the beat until it is accepted at a posedge
-            do @(posedge vif.aclk); while (!(vif.tvalid && vif.tready));
+            @(posedge vif.aclk);
+            while (!(vif.tvalid && vif.tready))
+                @(posedge vif.aclk);
         end
     endtask
 
