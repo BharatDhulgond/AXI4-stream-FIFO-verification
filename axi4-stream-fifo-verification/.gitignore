@@ -1,0 +1,9 @@
+# Vivado / XSim outputs
+sim/xsim.dir/
+sim/*.log
+sim/*.jou
+sim/*.pb
+sim/*.wdb
+sim/*.vcd
+sim/.Xil/
+*.str
